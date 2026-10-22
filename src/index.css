@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --color-cream: #f6efe6;
+  --color-cream-deep: #eadfce;
+  --color-ink: #2b2724;
+  --color-ink-soft: #5e564e;
+  --color-accent: #e15a1c;
+  --color-accent-deep: #c44712;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.4rem;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.mobile-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+
+.mobile-panel.is-open {
+  grid-template-rows: 1fr;
+  border-top: 1px solid var(--color-cream-deep);
+}
+
+.mobile-panel > nav {
+  overflow: hidden;
+}
+
+.page-enter {
+  animation: fade-up 0.45s ease;
+}
+
+.hero-photo {
+  animation: hero-reveal 1.5s ease both;
+}
+
+.hero-copy > * {
+  animation: fade-up 0.75s ease both;
+}
+
+.hero-copy > *:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.hero-copy > *:nth-child(3) {
+  animation-delay: 0.18s;
+}
+
+.hero-copy > *:nth-child(4) {
+  animation-delay: 0.26s;
+}
+
+.hero-copy > *:nth-child(5) {
+  animation-delay: 0.34s;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.lightbox-backdrop {
+  animation: fade-in 0.25s ease;
+}
+
+.lightbox-frame {
+  animation: lightbox-in 0.35s ease;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-reveal {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .hero-photo,
+  .hero-copy > *,
+  .lightbox-backdrop,
+  .lightbox-frame {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .nav-link::after,
+  .mobile-panel {
+    transition: none;
+  }
+}
