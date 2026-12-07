@@ -28,7 +28,7 @@ export default function Reservation() {
 
   return (
     <div>
-      <PageBanner eyebrow="Reservations" title="Hold a table">
+      <PageBanner eyebrow="Reservations" title="Book a table">
         Parties of one to six can request a table here. Larger groups should call {restaurant.phone}. This form is not sent anywhere.
       </PageBanner>
 
